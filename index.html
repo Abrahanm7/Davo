@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego de Equipos y Jugadores - Streamers</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎮 Juego de Equipos y Jugadores</h1>
+
+      <!-- Pantalla de inicio -->
+      <div id="menuScreen" class="screen active">
+        <div class="menu-box">
+          <h2>Bienvenido</h2>
+          <input
+            type="text"
+            id="playerName"
+            placeholder="Tu nombre"
+            maxlength="20"
+          />
+          <div class="button-group">
+            <button id="createGameBtn" class="btn btn-primary">
+              Crear Partida
+            </button>
+            <button id="joinGameBtn" class="btn btn-secondary">
+              Unirse a Partida
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla para unirse -->
+      <div id="joinScreen" class="screen">
+        <div class="menu-box">
+          <h2>Unirse a Partida</h2>
+          <input
+            type="text"
+            id="gameCode"
+            placeholder="Código de partida"
+            maxlength="20"
+          />
+          <div class="button-group">
+            <button id="confirmJoinBtn" class="btn btn-primary">Unirse</button>
+            <button id="backFromJoinBtn" class="btn btn-secondary">
+              Volver
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla de espera -->
+      <div id="waitingScreen" class="screen">
+        <div class="menu-box">
+          <h2>Esperando al otro jugador...</h2>
+          <div class="code-display">
+            <p>Código de partida:</p>
+            <div class="code" id="displayCode">-----</div>
+            <button id="copyCodeBtn" class="btn btn-small">
+              Copiar código
+            </button>
+          </div>
+          <p class="status-text" id="statusText">Esperando conexión...</p>
+          <button id="cancelWaitBtn" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Pantalla de juego -->
+      <div id="gameScreen" class="screen">
+        <div class="game-box">
+          <div class="players-info">
+            <div class="player-card">
+              <span class="player-label">Tú:</span>
+              <span class="player-name" id="yourName">---</span>
+            </div>
+            <div class="vs">VS</div>
+            <div class="player-card">
+              <span class="player-label">Oponente:</span>
+              <span class="player-name" id="opponentName">---</span>
+            </div>
+          </div>
+
+          <div id="countdownArea" class="countdown-area">
+            <div class="countdown" id="countdown">3</div>
+            <p class="instruction">¡Prepárate!</p>
+          </div>
+
+          <div id="buttonArea" class="button-area hidden">
+            <button id="actionBtn" class="btn btn-action">¡AHORA!</button>
+          </div>
+
+          <div id="resultArea" class="result-area hidden">
+            <h2 id="resultText">---</h2>
+            <p id="resultDetail">---</p>
+            <button id="playAgainBtn" class="btn btn-primary">
+              Jugar de nuevo
+            </button>
+          </div>
+
+          <button id="leaveGameBtn" class="btn btn-small btn-leave">
+            Salir
+          </button>
+        </div>
+      </div>
+
+      <!-- Mensaje de conexión -->
+      <div id="connectionStatus" class="connection-status"></div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
